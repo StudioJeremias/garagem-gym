@@ -16,13 +16,8 @@ if(on)s=`Aberta agora, até ${o[1]}h`;else if(o&&h<o[0]){s=`Abre hoje às ${o[0]
 document.body.classList.toggle("on",on);$("[data-status2]").textContent=s;$("[data-est]").textContent=on?"Aberta agora":"Fechada agora";$("[data-status]").textContent=on?`até as ${o[1]}h de hoje`:s.toLowerCase();const F=$("[data-frase]");if(F.dataset.t!=f){F.textContent=f;F.dataset.t=f;pal(F)}
 $$(".sem li").forEach(l=>l.classList.toggle("hoje",+l.dataset.d==d))};
 hora();setInterval(hora,6e4);
-// vagas: cada aula escolhida estaciona uma anilha
-const ops=$$(".patio button"),soma=()=>{const m=ops.filter(b=>b.getAttribute("aria-pressed")=="true").map(b=>b.dataset.m),u=$("[name=u]:checked").value;const c=$("[data-conta]");c.textContent=m.join(" + ")||"Escolha uma vaga";c.classList.remove("muda");void c.offsetWidth;c.classList.add("muda");const a=$("[data-soma]");a.href=wa(m.length?`Olá! Vi o site da Garagem Gym e quero fazer ${m.join(" + ")} na unidade ${u}. Como funciona?`:`Olá! Vi o site da Garagem Gym e quero treinar na unidade ${u}. Como funciona?`);a.target="_blank";a.rel="noopener"};
-ops.forEach(b=>b.onclick=()=>{b.setAttribute("aria-pressed",b.getAttribute("aria-pressed")!="true");soma()});$$("[name=u]").forEach(i=>i.onchange=soma);soma();
-// portas das unidades
-$$(".vao").forEach(b=>b.onclick=()=>{const v=b.getAttribute("aria-expanded")!="true",n=b.closest(".un").dataset.un;b.setAttribute("aria-expanded",v);b.setAttribute("aria-label",(v?"Fechar":"Abrir")+" a porta: "+n)});
-// a primeira porta abre sozinha, uma vez, para mostrar como funciona
-{const b=$(".vao"),o=new IntersectionObserver(([e])=>{if(!e.isIntersecting)return;o.disconnect();setTimeout(()=>b.getAttribute("aria-expanded")!="true"&&b.click(),650)},{threshold:.55});o.observe(b)}
+// as portas das unidades sobem quando aparecem
+{const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){o.unobserve(e.target);e.target.setAttribute("aria-expanded","true")}}),{threshold:.35});$$(".vao").forEach(b=>o.observe(b))}
 // a anilha da logo gira ao toque
 {const l=$(".topo__l");l.addEventListener("click",()=>{l.classList.remove("gira");void l.getBoundingClientRect();l.classList.add("gira")})}
 // a logo do menu aparece quando a grande sai da tela; o WhatsApp, junto
@@ -31,3 +26,5 @@ new IntersectionObserver(([e])=>{nav.classList.toggle("s",!e.isIntersecting);$("
 const calmo=matchMedia("(prefers-reduced-motion:reduce)").matches,conta=b=>{const n=+b.dataset.n,s=b.dataset.s||"",d=n%1?1:0,t0=performance.now(),q=t=>{const k=Math.min(1,Math.max(0,(t-t0)/900));b.textContent=(n*(1-(1-k)**3)).toFixed(d).replace(".",",")+s;if(k<1)requestAnimationFrame(q)};requestAnimationFrame(q)};
 const olho=new IntersectionObserver(es=>es.forEach(({isIntersecting:v,target:e})=>{if(!v)return;olho.unobserve(e);e.classList.add("v");if(!calmo)e.querySelectorAll("[data-n]").forEach(conta)}),{threshold:.15,rootMargin:"0px 0px -6% 0px"});
 $$("[data-v],h2[data-w]").forEach(e=>olho.observe(e));}
+/* o que tem: os itens entram uma vez */
+;(()=>{const s=document.querySelector(".oq"),g=s&&s.querySelector(".oq__g");if(!g||!("IntersectionObserver" in window))return;s.classList.add("esp");const o=new IntersectionObserver(([e])=>{if(e.isIntersecting){o.disconnect();s.classList.remove("esp")}},{threshold:.12});o.observe(g)})();
